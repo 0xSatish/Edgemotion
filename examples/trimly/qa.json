@@ -1,0 +1,20 @@
+{
+  "file": "trimly-1080p60.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": "60/1",
+  "profile": "High",
+  "colors": "bt709",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "channels": 2,
+  "lufs": -22.08,
+  "true_peak": -2.06,
+  "frames": 960,
+  "static_lock_excluded_after": 872,
+  "identical_pairs": 0,
+  "low_motion_pct": 0.8,
+  "low_motion_ranges": [],
+  "pass_format": true,
+  "review_motion": false
+}
