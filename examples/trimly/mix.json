@@ -1,0 +1,10 @@
+{
+  "lufs": -22.1,
+  "true_peak": -1.92,
+  "sfx_correlation": 0.9857710760491415,
+  "mono_sfx_peak": 0.6422331138405688,
+  "target": -22,
+  "sfx_peak": 0.6492958137044552,
+  "lock_sfx_peak": 0.0,
+  "limiter_fraction": 0.0012604166666666666
+}

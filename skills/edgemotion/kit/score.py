@@ -4,15 +4,14 @@ import json
 import re
 import subprocess
 from math import log10
-from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 from scipy import ndimage, signal
+from sound_design import DEFAULTS, LEGACY, clip, sound, validate_sound
 
 SR = 48000
 SPF = SR // 60
-BANK = Path(__file__).parent / "foley"
 
 
 def write(path, data):
@@ -27,6 +26,8 @@ def pcm(path):
             "ffmpeg",
             "-v",
             "error",
+            "-protocol_whitelist",
+            "file,pipe",
             "-i",
             str(path),
             "-vn",
@@ -79,18 +80,18 @@ def analyse(audio):
     delta[:60] = delta[-60:] = 0
     strong = signal.find_peaks(delta, distance=185, prominence=max(delta.max() * 0.22, 0.00001))[0]
     changes = strong[np.argsort(delta[strong])[::-1]][:12]
-    return dict(
-        duration=len(audio) / SR,
-        bpm_estimate=round(6000 / period, 3),
-        phase_s=round(phase / 100, 4),
-        pulse_correlation=round(float(corr[lag] / max(corr[0], 0.001)), 3),
-        bar_offset_estimate=bar,
-        drop_candidates_s=(changes / 100).tolist(),
-        onsets_s=(peaks / 100).tolist(),
-        envelope_step_s=0.1,
-        rms_db=np.round(20 * np.log10(energy[::10].astype(float) + 1e-7), 2).tolist(),
-        bass_db=np.round(20 * np.log10(bass[::10].astype(float) + 1e-7), 2).tolist(),
-    )
+    return {
+        "duration": len(audio) / SR,
+        "bpm_estimate": round(6000 / period, 3),
+        "phase_s": round(phase / 100, 4),
+        "pulse_correlation": round(float(corr[lag] / max(corr[0], 0.001)), 3),
+        "bar_offset_estimate": bar,
+        "drop_candidates_s": (changes / 100).tolist(),
+        "onsets_s": (peaks / 100).tolist(),
+        "envelope_step_s": 0.1,
+        "rms_db": np.round(20 * np.log10(energy[::10].astype(float) + 1e-7), 2).tolist(),
+        "bass_db": np.round(20 * np.log10(bass[::10].astype(float) + 1e-7), 2).tolist(),
+    }
 
 
 def clock(root, spec):
@@ -132,15 +133,15 @@ def clock(root, spec):
         if not start + 7 <= contact <= end - 31:
             raise ValueError("Place contact after reveal with time to read")
         T.append(
-            dict(
-                frame=start,
-                contact=contact,
-                end=end,
-                hero=round(min(end - 18, max(contact + 18, start + 0.58 * (end - start)))),
-                layout=s["layout"],
-                join=s["join"],
-                title=s["title"],
-            )
+            {
+                "frame": start,
+                "contact": contact,
+                "end": end,
+                "hero": round(min(end - 18, max(contact + 18, start + 0.58 * (end - start)))),
+                "layout": s["layout"],
+                "join": s["join"],
+                "title": s["title"],
+            }
         )
     off = spec.get(
         "bar_offset",
@@ -150,17 +151,17 @@ def clock(root, spec):
         )
         % 4,
     )
-    g = dict(
-        fps=60,
-        frames=n,
-        T=T,
-        bpm=bpm,
-        beat_frames=beats,
-        bar_frames=beats[off::4],
-        two_bar_frames=beats[off::8],
-        start_s=offset,
-        analysis=data,
-    )
+    g = {
+        "fps": 60,
+        "frames": n,
+        "T": T,
+        "bpm": bpm,
+        "beat_frames": beats,
+        "bar_frames": beats[off::4],
+        "two_bar_frames": beats[off::8],
+        "start_s": offset,
+        "analysis": data,
+    }
     write(root / "audio_grid.json", g)
     return g
 
@@ -169,24 +170,14 @@ def db(d):
     return 10 ** (d / 20)
 
 
-def cue(name, speed=1.0, high=100, low=9700):
-    source = name if isinstance(name, Path) else BANK / (name + ".ogg")
-    x, r = sf.read(source, always_2d=True)
-    if len(x) / r < 0.03 or len(x) / r > 4.0:
-        raise ValueError("Trim effect to 30 ms through 4 s")
-    x = signal.resample(x.mean(1), round(len(x) * SR / (r * speed)))
-    x = signal.sosfilt(signal.butter(3, [high, low], btype="bandpass", fs=SR, output="sos"), x)
-    x[:96] *= np.linspace(0, 1, 96) ** 2
-    x[-900:] *= np.linspace(1, 0, 900) ** 2
-    return x / (np.max(abs(x)) + 1e-8)
-
-
 def loudness(path):
     res = subprocess.run(
         [
             "ffmpeg",
             "-hide_banner",
             "-nostats",
+            "-protocol_whitelist",
+            "file,pipe",
             "-i",
             str(path),
             "-vn",
@@ -202,7 +193,7 @@ def loudness(path):
     result = json.loads(
         re.findall(r'\{[^}]*"input_i"[^}]*\}', res.stderr.decode("utf8", "replace"))[-1]
     )
-    return dict(lufs=float(result["input_i"]), true_peak=float(result["input_tp"]))
+    return {"lufs": float(result["input_i"]), "true_peak": float(result["input_tp"])}
 
 
 def level(x, target):
@@ -216,49 +207,78 @@ def level(x, target):
 def mix(root, spec, grid):
     out = root / "out"
     size = grid["frames"] * SPF
-    gains = dict(sweep=-11, hit=-7.5, tap=-12, music=-19, voice=-16)
+    validate_sound(spec)
+    pack = spec.get("sound_pack", "studio")
+    gains = {"sweep": -12, "hit": -8, "tap": -12, "riser": -19, "music": -19, "voice": -16}
     gains.update(spec.get("gains", {}))
-    buses = {b: np.zeros((size, 2)) for b in ("sweep", "hit", "tap")}
+    buses = {b: np.zeros((size, 2)) for b in ("sweep", "hit", "tap", "riser")}
     dip = np.zeros(size)
     log = []
     stop = (grid["T"][-1]["frame"] + 32) * SPF
 
     # One smooth music pocket per large join. Never stack attenuations.
-    def add(bus, x, name, frame, pan, motion=False):
-        override = spec.get("effects", {}).get(name)
+    def add(bus, name, frame, pan, index, trim=0, alias=None):
+        overrides = spec.get("effects", {})
+        override = overrides.get(name) or overrides.get(alias)
         if override:
-            x = cue(root / override["file"], high=95 if bus == "hit" else 150)
+            local = (root / override["file"]).resolve()
+            if not local.is_relative_to(root.resolve()):
+                raise ValueError("Keep custom samples in the project")
+            x = clip(local, high=95 if bus == "hit" else 150)
+            sources = [override["file"]]
+        else:
+            x, sources = sound(name, pack, index)
         spot = frame * SPF
-        az = np.linspace(-pan, pan, len(x)) if motion else np.full(len(x), pan)
+        # Follow the camera. The shutter closes symmetrically, the vertical feed stays central.
+        u = (np.arange(len(x)) - int(abs(x).argmax())) / SR
+        az = pan * np.tanh(u / 0.045) if name == "whip" else np.full(len(x), pan)
         stereo = x[:, None] * np.stack([np.sqrt(1 - az), np.sqrt(1 + az)], axis=1)
+        if name == "doors":
+            # Reflections widen on departure. The direct signal survives mono fold-down.
+            tail = np.zeros_like(x)
+            tail[421:] = x[:-421] * 0.17
+            stereo += np.stack([tail, -tail], axis=1)
         peak = int(np.argmax(abs(stereo).max(axis=1)))
         start = spot - peak
         if start < 0 or start >= stop:
             raise ValueError("Trim the lead-in of " + name + " to place the transient")
         count = min(len(x), stop - start)
-        stereo = stereo[:count] * db(gains[bus]) / abs(stereo).max()
+        stereo = stereo[:count].copy()
         if count < len(x):
-            stereo[-min(count, 1600) :] *= np.linspace(1, 0, min(count, 1600))[:, None] ** 2
+            fade = min(count - peak - 1, 1600)
+            if fade <= 0:
+                raise ValueError("Effect falls outside the active portion")
+            stereo[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
+        stereo *= db(gains[bus] + trim) / abs(stereo).max()
+        if int(abs(stereo).max(axis=1).argmax()) != peak:
+            raise ValueError("Transient moved during trim")
         buses[bus][start : start + count] += stereo
         log.append(
-            dict(
-                name=name,
-                source=override or "bundled CC0",
-                bus=bus,
-                frame=frame,
-                start_sample=start,
-                peak_sample=peak,
-                peak_ms=round(peak * 1000 / SR, 4),
-                end_sample=start + count,
-                pan=pan,
-                peak_dbfs=round(20 * log10(abs(stereo).max()), 2),
-            )
+            {
+                "name": name,
+                "shot": index + 1,
+                "source": override or "bundled CC0",
+                "files": sources,
+                "bus": bus,
+                "frame": frame,
+                "start_sample": start,
+                "peak_sample": peak,
+                "peak_ms": round(peak * 1000 / SR, 4),
+                "end_sample": start + count,
+                "pan": pan,
+                "peak_dbfs": round(20 * log10(abs(stereo).max()), 2),
+            }
         )
 
     for j, t in enumerate(grid["T"]):
+        shot = spec["shots"][j]
         f = t["frame"]
-        side = 0.54 * (-1) ** j
-        major = j and (t["join"] != "cut" or t["layout"] in ("counter", "type"))
+        join = t["join"]
+        if shot.get("mute_sfx"):
+            continue
+        if shot.get("riser"):
+            add("riser", "riser", f - 1, 0, j)
+        major = j and (join != "cut" or t["layout"] in ("counter", "type"))
         if major:
             lo = max(0, f * SPF - 9000)
             hi = min(stop, f * SPF + 17600)
@@ -266,29 +286,38 @@ def mix(root, spec, grid):
             dip[lo:hi] = np.maximum(
                 dip[lo:hi], 2.35 * np.exp(-((u / np.where(u < 0, 0.068, 0.152)) ** 2))
             )
-        if t["join"] != "cut":
-            x = cue("air_02", 0.69, 240, 6200)
-            # Sculpt a reverse inhale into a short forward air tail.
-            a = int(abs(x).argmax())
-            x = x[max(0, a - 2700) : a + 11200]
-            x = np.r_[x[::-1], x] * np.hanning(len(x) * 2) ** 2
-            x = signal.resample(x, {"doors": 19400, "feed": 15700, "whip": 12500}[t["join"]])
-            add("sweep", x, t["join"], f, side, True)
+        if join != "cut":
+            add(
+                "sweep",
+                join,
+                f,
+                0.58 if join == "whip" else 0,
+                j,
+                -4 if t["layout"] == "lock" else 0,
+            )
         if major and t["layout"] in ("counter", "type", "panel"):
-            body = cue("wood_hit_02" if j % 2 else "door_01", 0.94, 95, 3300)
-            edge = cue("hit_01", 1.14, 165, 6800)
-            body[: min(len(body), len(edge))] += 0.32 * edge[: len(body)]
-            add("hit", body, "damped impact", f, 0.0)
-        tap = {
-            "counter": "door_04",
-            "keys": "switch_01",
-            "pair": "switch_02",
-            "panel": "glass_04",
-            "receipt": "air_03",
-        }.get(t["layout"])
-        if tap:
-            add("tap", cue(tap, 0.78 + j % 3 * 0.065, 180, 8000), tap, t["contact"], side * 0.36)
+            add("hit", "damped impact", f, 0, j)
+        key = shot.get("sfx", "auto")
+        if key == "auto":
+            key = DEFAULTS.get(t["layout"])
+        if key and key != "off":
+            pan = shot.get(
+                "pan", {"keys": 0.27, "panel": 0.14, "receipt": 0.18}.get(t["layout"], 0)
+            )
+            add(
+                "tap",
+                key,
+                t["contact"],
+                pan,
+                j,
+                shot.get("sfx_db", 0),
+                LEGACY.get(t["layout"]) if shot.get("sfx", "auto") == "auto" else None,
+            )
     sfx = sum(buses.values())
+    stems = out / "stems"
+    stems.mkdir(exist_ok=True)
+    for bus, values in buses.items():
+        sf.write(stems / (bus + ".wav"), values, SR, subtype="FLOAT")
     sf.write(out / "sfx_only.wav", sfx, SR, subtype="FLOAT")
     voice = np.zeros_like(sfx)
     if spec.get("voice"):
@@ -324,17 +353,20 @@ def mix(root, spec, grid):
     sf.write(out / "bed.wav", bed, SR, subtype="FLOAT")
     write(
         out / "cues.json",
-        dict(
-            buses_db=gains,
-            events=log,
-            lock_sample=stop,
-            duck_max_db=float(dip.max()),
-            duck_db_10ms=np.round(dip[::480], 3).tolist(),
-        ),
+        {
+            "sound_pack": pack,
+            "buses_db": gains,
+            "events": log,
+            "lock_sample": stop,
+            "duck_max_db": float(dip.max()),
+            "duck_db_10ms": np.round(dip[::480], 3).tolist(),
+        },
     )
     src = bed + voice + sfx
     master = out / "master.wav"
     sf.write(master, src, SR, subtype="FLOAT")
+    if not np.any(src):
+        raise ValueError("Empty audio. Add a soundtrack or an audible cue")
     report = loudness(master)
     target = -14 if spec.get("track") or spec.get("voice") else -22
     gain = -report["lufs"] + target
@@ -352,7 +384,12 @@ def mix(root, spec, grid):
         if report["true_peak"] > -1.25:
             ceiling *= db(-0.5)
         gain += target - report["lufs"]
+    active = sfx[:stop]
+    mono_peak = float(abs(active.mean(axis=1)).max())
+    corr = float(np.corrcoef(active.T)[0, 1]) if np.all(active.std(axis=0) > 0) else None
     report.update(
+        sfx_correlation=corr,
+        mono_sfx_peak=mono_peak,
         target=target,
         sfx_peak=float(abs(sfx).max()),
         lock_sfx_peak=float(abs(sfx[stop:]).max()),

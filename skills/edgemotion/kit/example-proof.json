@@ -1,8 +1,96 @@
 {
-  "sources":[{"ref":"brief.txt","observation":"Fictional product, five example renewals. Each key shows a monthly price in dollars. Two selected subscriptions can be paused."}],
-  "palette_source":"brief.txt",
-  "verified":true,
-  "story":"A high monthly bill becomes a concrete choice. Pause two sample renewals and compare the annual total.",
-  "evidence":["Five plans","Monthly cost 96","12 and 26 are unused, 58 remaining","Two paused","96 minus 38 equals 58","12 plus 26 equals 38","38 times 12 equals 456","Brand and action from brief"],
-  "sound":"Foley demonstration. No music. Dry switches and damped wood from the bundled rubberduck CC0 pack."
+  "sources": [
+    {
+      "ref": "brief.txt",
+      "observation": "Fictional product, five example renewals. Each key shows a monthly price in dollars. Two selected subscriptions can be paused."
+    }
+  ],
+  "palette_source": "brief.txt",
+  "verified": true,
+  "story": "A high monthly bill becomes a concrete choice. Pause two sample renewals and compare the annual total.",
+  "evidence": [
+    "Five plans",
+    "Monthly cost 96",
+    "12 and 26 are unused, 58 remaining",
+    "Two paused",
+    "96 minus 38 equals 58",
+    "12 plus 26 equals 38",
+    "38 times 12 equals 456",
+    "Brand and action from brief"
+  ],
+  "sound": "Foley demonstration. No music. Studio contacts, graphite shutter and damped impact. Rubberduck and Yuki Capital CC0 packs.",
+  "hooks": {
+    "audience": "People reviewing recurring subscriptions",
+    "selected": "Audit",
+    "reason": "The five prices make the bill in the next shot easy to verify.",
+    "options": [
+      {
+        "angle": "Audit",
+        "motivation": "Find forgotten plans",
+        "action": "Two of five keys sink into the board.",
+        "spoken": "Which ones would you miss?",
+        "opening": {
+          "beat": 0,
+          "layout": "keys",
+          "title": "Paying for\nall five?",
+          "note": "Monthly plans in USD",
+          "keys": [
+            "18",
+            "12",
+            "16",
+            "26",
+            "24"
+          ],
+          "active": [
+            1,
+            3
+          ],
+          "join": "cut"
+        },
+        "source": "brief.txt",
+        "bridge": "Total the five visible prices, then show exactly which two are paused.",
+        "proof_shot": 5
+      },
+      {
+        "angle": "Choice",
+        "motivation": "Keep the plans that matter",
+        "action": "The two unused plans rotate toward the viewer.",
+        "spoken": "Look at your last bill.",
+        "opening": {
+          "beat": 0,
+          "layout": "pair",
+          "title": "Keep these two?",
+          "keys": [
+            "$12",
+            "$26"
+          ],
+          "active": [
+            0,
+            1
+          ],
+          "note": "Monthly plans",
+          "join": "cut"
+        },
+        "source": "brief.txt",
+        "bridge": "Show the whole bill before separating the two unused renewals.",
+        "proof_shot": 4
+      },
+      {
+        "angle": "Result first",
+        "motivation": "Understand the yearly cost",
+        "action": "A yearly difference lands over a row of physical tabs.",
+        "spoken": "It starts with two renewals.",
+        "opening": {
+          "beat": 0,
+          "layout": "type",
+          "title": "$456 a year",
+          "note": "Potential savings at current prices",
+          "join": "cut"
+        },
+        "source": "brief.txt",
+        "bridge": "Return to the full monthly bill and explain the annual difference.",
+        "proof_shot": 7
+      }
+    ]
+  }
 }

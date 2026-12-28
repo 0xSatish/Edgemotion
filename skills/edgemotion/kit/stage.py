@@ -68,7 +68,7 @@ class Stage:
         self.cols = {k: tuple(c / 255 for c in ImageColor.getrgb(v)) for k, v in self.hex.items()}
         try:
             self.ctx = gl.create_standalone_context(require=330)
-        except Exception:
+        except Exception:  # noqa: BLE001 - glcontext backends may raise a plain Exception
             self.ctx = gl.create_standalone_context(require=330, backend="egl")
         c = self.ctx
         self.shader = c.program(
@@ -276,13 +276,13 @@ class Stage:
                         0.0,
                     )
         elif kind == "type":
-            self.camera(960, 805, 124 * fly)
+            self.camera(960, 818 + 70 * d, 118 * fly)
             base = pose(ry=yaw, rz=4 - 6 * drift, rx=45)
             for j in range(7):
                 v = 1 - snap((t - j * 2) / 32)
                 self.put(
                     "rail",
-                    base @ pose((j - 3) * 1.26, v * 1.3, 0, rz=90, ry=60 * v, sx=0.54, sy=1.8),
+                    base @ pose((j - 3) * 1.26, -v * 0.28, 0, rz=90, ry=60 * v, sx=0.54, sy=1.8),
                     "accent" if j == 3 else "silver",
                 )
 
@@ -294,7 +294,7 @@ class Stage:
             "keys": (155, 478, 142, 667, "l"),
             "counter": (960, 172, 87, 1460, "m"),
             "pair": (960, 176, 114, 1470, "m"),
-            "type": (960, 391, 278, 1600, "m"),
+            "type": (960, 365, 278, 1600, "m"),
             "lock": (960, 496, 164, 1130, "m"),
             "receipt": (155, 455, 99, 660, "l"),
         }.get(kind, (0, 0, 0, 0, "m"))
@@ -304,7 +304,7 @@ class Stage:
             title = s.get("note", "")
         drift = 1 - exp(-1.5 * q)
         x += (a * 106 - 140 * d + (drift - 0.5) * 28) if kind != "lock" else 110 * a
-        y += a * (6 if kind == "pair" else 67) - (drift * 19 if kind != "lock" else 0)
+        y += a * (6 if kind in ("pair", "type") else 67) - (drift * 19 if kind != "lock" else 0)
         draw = ImageDraw.Draw(im)
         lines = title.split("\n")
         if kind == "lock":
@@ -316,7 +316,7 @@ class Stage:
             x += self.logo.width / self.r * 0.5 + 16
         for j, line in enumerate(lines):
             off = (j - (len(lines) - 1) * 0.5) * size
-            rise = (0 if kind == "pair" else 55) * (1 - snap((t - 3 * j) / 22))
+            rise = (0 if kind in ("pair", "type") else 55) * (1 - snap((t - 3 * j) / 22))
             f = fit(self.font, line, int(size * self.r), m * self.r)
             if f.size < 64 * self.r:
                 raise ValueError("Shorten headline: " + line)

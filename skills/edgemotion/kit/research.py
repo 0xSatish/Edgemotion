@@ -36,7 +36,7 @@ def sample(path):
         image.putdata(opaque)
         pal = image.quantize(12).convert("RGB")
         return [
-            {"hex": "#%02X%02X%02X" % rgb, "coverage": round(n / len(opaque), 4)}
+            {"hex": "#" + bytes(rgb).hex().upper(), "coverage": round(n / len(opaque), 4)}
             for n, rgb in sorted(pal.getcolors(), reverse=True)
         ]
 
@@ -49,7 +49,7 @@ def capture(root, urls, images, queries):
     blocked = {}
 
     def record(source, tool, args, dest):
-        row = dict(date=dt.date.today().isoformat(), ref=source, tool=tool)
+        row = {"date": dt.date.today().isoformat(), "ref": source, "tool": tool}
         try:
             if tool in blocked:
                 raise ValueError("Skipped after " + blocked[tool])
@@ -57,7 +57,7 @@ def capture(root, urls, images, queries):
             if not exe:
                 blocked[tool] = "missing executable"
                 raise ValueError("missing executable")
-            result = subprocess.run([exe, *args], capture_output=True, timeout=55)
+            result = subprocess.run([exe, *args], check=False, capture_output=True, timeout=55)
             if tool == "agent-reach":
                 data = json.loads(result.stdout.decode("utf8", "replace"))
                 if not data.get("ok"):
@@ -87,9 +87,12 @@ def capture(root, urls, images, queries):
             public(url)
         except (OSError, ValueError) as exc:
             records.append(
-                dict(
-                    date=dt.date.today().isoformat(), tool="url", ref="unavailable", failed=str(exc)
-                )
+                {
+                    "date": dt.date.today().isoformat(),
+                    "tool": "url",
+                    "ref": "unavailable",
+                    "failed": str(exc),
+                }
             )
             continue
         n = len(records)
@@ -108,14 +111,14 @@ def capture(root, urls, images, queries):
         name = refs / f"{len(records)}-local{path.suffix}"
         shutil.copyfile(path, name)
         records.append(
-            dict(
-                date=dt.date.today().isoformat(),
-                ref=path.name,
-                tool="local",
-                path=name.relative_to(root).as_posix(),
-                sha256=digest(name),
-                colors=sample(name),
-            )
+            {
+                "date": dt.date.today().isoformat(),
+                "ref": path.name,
+                "tool": "local",
+                "path": name.relative_to(root).as_posix(),
+                "sha256": digest(name),
+                "colors": sample(name),
+            }
         )
     log.write_text(json.dumps(records, indent=2), encoding="utf8")
     print("Review evidence and colors in", log)
@@ -273,3 +276,8 @@ def verify(root, f, p):
         for char in "".join(visible):
             need(char.isspace() or ord(char) in glyphs, "Missing glyph " + char)
         last = kind
+    from hooks import check_hooks
+    from sound_design import validate_sound
+
+    check_hooks(f, p)
+    validate_sound(f)

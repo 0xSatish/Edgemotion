@@ -22,7 +22,9 @@ python K/kit/edge.py research P --url "https://example.org" --query "public topi
 # Read evidence, fill brief, proof and film. Add authorized local music when available.
 python K/kit/edge.py analyse P
 python K/kit/edge.py prepare P
+python K/kit/edge.py hooks P
 python K/kit/edge.py sheet P
+python K/kit/edge.py audition P --pack studio
 python K/kit/edge.py still P --frame 48
 python K/kit/edge.py preview P
 python K/kit/edge.py joins P
@@ -31,7 +33,7 @@ python K/kit/edge.py render P
 python K/kit/edge.py check P
 ```
 
-`analyse` needs a local track. `prepare` regenerates the shared grid and builds the Blender library. `sheet` produces true 1920×1080 hero stills and an annotated sheet. `preview` produces a 960×540 review with sound. `render` rebuilds audio, encodes full size and runs QA. `check` remeasures an existing master. `all` runs sheet, joins, mix, master and check for automated smoke tests. It omits the review loop. Run `new P --demo` then `all P` for the fictional example only. Use a new folder for each cut to avoid stale outputs.
+Follow [audio production](production-audio.md) for `inspect-edit`, `music` and `rescore`. `analyse` needs a local track. `prepare` regenerates the shared grid and builds the Blender library. `sheet` produces true 1920×1080 hero stills and an annotated sheet. `preview` produces a 960×540 review with sound. `render` rebuilds audio, encodes full size and runs QA. `check` remeasures an existing master. `all` runs sheet, joins, mix, master and check for automated smoke tests. It omits the review loop. Run `new P --demo` then `all P` for the fictional example only. Use a new folder for each cut to avoid stale outputs.
 
 The optional Node adapters support `node K/scripts/new-film.mjs P` and `node K/scripts/frames.mjs sheet P`, `still P --frame 42 --full`, `joins P`, `preview P`, `render P`, `check P` and `library`. Set PYTHON to a Python executable if needed.
 
@@ -50,11 +52,12 @@ Read [film](../kit/example.json) and [proof](../kit/example-proof.json) once as 
 | beats, bar_offset | Positive integer number of beats and first downbeat index within the first four pulses |
 | beat_seconds | Optional verified relative timestamps including beat zero and final boundary, for variable tempo |
 | shots | Ordered objects, each with beat, layout, title, join, optional note and contact_beat. Contact is a beat offset from the shot start, default 0.5 |
+| sound_pack | studio, minimal, mechanical, cinematic, glass or soft |
 | gains, effects | Optional bus trims and approved replacement effects. See sound guide |
 
 Shots may use fractional beat indices. The first starts at beat 0 with cut. The last is lock and title matches brand. Keep each shot at least 61 frames and preferably 85–155. Reserve 104–122 frames for the close. Choose the cut phase using measurements. Manual beat_seconds and phase are relative to the trimmed track, while analysis onsets are absolute. The first frame is always frame zero.
 
-In `proof.json` add sources as {ref, observation} with local evidence paths, palette_source, story, sound, one evidence note per shot and verified. Include original URLs and dates in those notes or the linked capture manifest. Put all assets under the project. Write JSON with a serializer, preserving dollar signs and Unicode. Avoid expanding PowerShell here-strings.
+In `proof.json` fill the [hook board](hooks.md) and add sources as {ref, observation} with local evidence paths, palette_source, story, sound, one evidence note per shot and verified. Include original URLs and dates in those notes or the linked capture manifest. Put all assets under the project. Write JSON with a serializer, preserving dollar signs and Unicode. Avoid expanding PowerShell here-strings.
 
 ## Troubleshoot
 

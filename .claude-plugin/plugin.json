@@ -1,7 +1,7 @@
 {
   "name": "edgemotion",
-  "version": "0.1.0",
-  "description": "Direct research-led product films with Blender, beat-synced motion and tactile foley.",
+  "version": "0.2.0",
+  "description": "Turn a product brief into a Blender launch film with source-backed hooks, beat-synced editing, six sound palettes and verified 1080p60 export.",
   "author": {
     "name": "0xSatish"
   },

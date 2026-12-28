@@ -5,12 +5,17 @@ import json
 import shutil
 import subprocess
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
+from edit_inspection import inspect
+from hooks import board
+from music import import_track
 from PIL import Image, ImageDraw
 from research import capture, verify
 from score import analyse, clock, loudness, mix, pcm, write
+from sound_design import PACKS, audition
 from stage import DEFAULT_FONT, Stage, font
 
 KIT = Path(__file__).resolve().parent
@@ -32,6 +37,7 @@ def init(root, demo):
         spec.update(brand="", slug="", shots=[], palette={}, bpm=None)
         spec.pop("phase")
         proof.update(verified=False, sources=[], story="", evidence=[], sound="", palette_source="")
+        proof["hooks"] = {"audience": "", "selected": "", "reason": "", "options": []}
     write(root / "film.json", spec)
     write(root / "proof.json", proof)
     (root / "brief.txt").write_text(
@@ -189,7 +195,7 @@ def check(root, spec, grid, path):
     ]
     frames = np.frombuffer(subprocess.check_output(cmd), dtype="uint8").reshape(-1, 192 * 108)
     idx = grid["T"][-1]["frame"] + 32
-    diff = np.array([np.abs(b.astype("int16") - a).mean() for a, b in zip(frames, frames[1:])])
+    diff = np.array([np.abs(b.astype("int16") - a).mean() for a, b in pairwise(frames)])
     report.update(
         frames=len(frames),
         static_lock_excluded_after=idx,
@@ -227,11 +233,97 @@ def check(root, spec, grid, path):
         raise ValueError("Encoded QA failed")
 
 
+def rescore(root, spec, grid, media):
+    """Replace audio on a frame-locked Edgemotion export, preserving every video packet."""
+    if not media or len(media) != 1 or not Path(media[0]).is_file():
+        raise ValueError("Supply one local picture lock with --media")
+    src = Path(media[0]).resolve()
+    out = root / "out"
+    dest = out / (spec["slug"] + "-rescore.mp4")
+    if src == dest.resolve():
+        raise ValueError("Use a separate source file")
+    meta = json.loads(
+        subprocess.check_output(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-protocol_whitelist",
+                "file,pipe",
+                "-select_streams",
+                "v:0",
+                "-show_streams",
+                "-of",
+                "json",
+                str(src),
+            ]
+        )
+    )["streams"][0]
+    if not (
+        meta.get("avg_frame_rate") == "60/1"
+        and int(meta.get("nb_frames", 0)) == grid["frames"]
+        and meta.get("width") == 1920
+        and meta.get("height") == 1080
+        and meta.get("codec_name") == "h264"
+        and meta.get("profile") == "High"
+        and meta.get("color_space") == "bt709"
+    ):
+        raise ValueError("Expected an Edgemotion 1080p60 export with the same frame count")
+    mix(root, spec, grid)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-protocol_whitelist",
+            "file,pipe",
+            "-i",
+            str(src),
+            "-i",
+            str(out / "master.wav"),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "320k",
+            "-movflags",
+            "+faststart",
+            str(dest),
+        ],
+        check=True,
+    )
+    check(root, spec, grid, dest)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
         "command",
-        choices="new research analyse prepare sheet still joins mix preview render check all".split(),
+        choices=[
+            "new",
+            "research",
+            "inspect-edit",
+            "music",
+            "analyse",
+            "prepare",
+            "hooks",
+            "sheet",
+            "still",
+            "joins",
+            "audition",
+            "mix",
+            "rescore",
+            "preview",
+            "render",
+            "check",
+            "all",
+        ],
     )
     cli.add_argument("project", type=Path)
     cli.add_argument("--demo", action="store_true")
@@ -244,10 +336,16 @@ def main():
         help="Research public trend metadata, no audio downloads",
     )
     cli.add_argument("--frame", type=int, default=0)
+    cli.add_argument("--media", action="append")
+    cli.add_argument("--rights", choices=["supplied", "authorized-library", "original"])
+    cli.add_argument("--turn", type=float)
+    cli.add_argument("--pack", choices=PACKS)
     args = cli.parse_args()
     root, cmd = args.project.resolve(), args.command
     if cmd == "new":
         return init(root, args.demo)
+    if cmd == "inspect-edit":
+        return inspect(root, args.media)
     if cmd == "research":
         searches = [args.query] if args.query else []
         if args.trends:
@@ -264,6 +362,12 @@ def main():
             cli.error("Provide sources, a public search query or a trend market")
         return capture(root, args.url, args.image, searches)
     spec, proof = load(root / "film.json"), load(root / "proof.json")
+    if cmd == "music":
+        return print(import_track(root, spec, args.media, args.rights, args.turn))
+    if cmd == "audition":
+        name = args.pack or spec.get("sound_pack", "studio")
+        print(len(audition(root / "out", name)), "effects in", name)
+        return
     if cmd == "analyse":
         if spec.get("track_rights") not in ("authorized-library", "supplied", "original"):
             raise ValueError("Set the local audio provenance first")
@@ -273,6 +377,8 @@ def main():
         return write(root / "analysis.json", analyse(pcm(track)))
     verify(root, spec, proof)
     grid = clock(root, spec)
+    if cmd == "rescore":
+        return rescore(root, spec, grid, args.media)
     if cmd == "check":
         return check(root, spec, grid, root / "out" / (spec["slug"] + "-1080p60.mp4"))
     if cmd == "mix":
@@ -280,6 +386,8 @@ def main():
     forge(root)
     if cmd == "prepare":
         return
+    if cmd == "hooks":
+        return board(root, spec, proof, grid)
     stage = Stage(root, spec, grid, 960 if cmd in ("preview", "joins") else 1920)
     if cmd in ("sheet", "all"):
         sheet(root, stage, grid)

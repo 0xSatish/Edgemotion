@@ -1,5 +1,7 @@
 # Sound direction and audio controls
 
+Start with the [command guide](production-audio.md) for importing a supplied video, selecting among local music options, auditioning packs, spotting contacts and rescoring a finished picture.
+
 ## Research and rights
 
 Search the target platform, region and date first. `research --trends` returns public search leads. Open the primary chart, check its actual date and whether the intended use is supported. A candidate without a current source is unverified. [TikTok's commercial music guidance](https://ads.tiktok.com/business/en-US/blog/audio-library-royalty-free-music) is a discovery starting point. A platform listing alone does not grant off-platform reuse.
@@ -17,14 +19,14 @@ Use a short original brief, for example “Original restrained percussive electr
 
 ## Material, motion, room
 
-Follow the product's physical cues. [QB Sound's product film guide](https://qbsound.com/sound-design-for-product-films/) is helpful for spotting material contacts. The included recordings are a curated subset of [rubberduck's 100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2). See kit/foley/sources.json. Use a switch for a dry key, a damped impact plus an upper transient for the turn, glass for contact and a shaped air tail for changes in perspective. Keep dry silence between gestures. Do not add coins or generic success bells.
+Follow the product's physical cues. [QB Sound's product film guide](https://qbsound.com/sound-design-for-product-films/) is helpful for spotting material contacts. The included recordings are a curated subset of [rubberduck's 100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2). See kit/foley/sources.json. The additional 96 interface sounds come from [UI SFX](../kit/foley/ui/LICENSE-AUDIO). Use a switch for a dry key, a damped impact plus an upper transient for the turn, glass for contact and a shaped air tail for changes in perspective. Keep dry silence between gestures. Do not add coins or generic success bells.
 
 For each new project, use both research tools to find more appropriate effects. Verify the original publisher, license, commercial use and attribution. Do not redistribute restricted samples with the kit. Use exact cue names from cues.json for project-specific replacements. Supply a short 30 ms–4 s local WAV or OGG with an isolated peak. Example optional film fields follow.
 
 ```json
 {
-  "gains": {"music":-19,"voice":-16,"tap":-12,"sweep":-11,"hit":-7.5},
-  "effects": {"switch_01":{"file":"assets/detent.wav","source":"recorded for this project","license":"owned"}}
+  "gains": {"music":-19,"voice":-16,"tap":-12,"sweep":-12,"hit":-8,"riser":-19},
+  "effects": {"press":{"file":"assets/detent.wav","source":"recorded for this project","license":"owned"}}
 }
 ```
 

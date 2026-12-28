@@ -1,0 +1,328 @@
+[
+  {
+    "name": "ratchet",
+    "start_s": 0.0,
+    "peak_ms": 61.021,
+    "duration_ms": 270.062,
+    "files": [
+      "door_04.ogg",
+      "ui/studio/snap.ogg",
+      "switch_02.ogg"
+    ]
+  },
+  {
+    "name": "paper",
+    "start_s": 0.5401,
+    "peak_ms": 89.292,
+    "duration_ms": 351.396,
+    "files": [
+      "air_03.ogg",
+      "switch_01.ogg"
+    ]
+  },
+  {
+    "name": "whip",
+    "start_s": 1.1615,
+    "peak_ms": 129.542,
+    "duration_ms": 247.0,
+    "files": [
+      "air_02.ogg"
+    ]
+  },
+  {
+    "name": "feed",
+    "start_s": 1.6785,
+    "peak_ms": 120.25,
+    "duration_ms": 435.708,
+    "files": [
+      "air_02.ogg",
+      "air_03.ogg"
+    ]
+  },
+  {
+    "name": "doors",
+    "start_s": 2.3842,
+    "peak_ms": 188.0,
+    "duration_ms": 470.292,
+    "files": [
+      "air_02.ogg",
+      "ui/studio/lock.ogg",
+      "door_04.ogg"
+    ]
+  },
+  {
+    "name": "damped impact",
+    "start_s": 3.1245,
+    "peak_ms": 64.646,
+    "duration_ms": 446.583,
+    "files": [
+      "door_01.ogg",
+      "ui/studio/drop.ogg",
+      "hit_01.ogg"
+    ]
+  },
+  {
+    "name": "riser",
+    "start_s": 3.841,
+    "peak_ms": 646.25,
+    "duration_ms": 705.0,
+    "files": [
+      "air_02.ogg"
+    ]
+  },
+  {
+    "name": "detent",
+    "start_s": 4.816,
+    "peak_ms": 17.021,
+    "duration_ms": 332.562,
+    "files": [
+      "ui/studio/lock.ogg",
+      "switch_02.ogg"
+    ]
+  },
+  {
+    "name": "confirm",
+    "start_s": 5.4186,
+    "peak_ms": 76.104,
+    "duration_ms": 293.625,
+    "files": [
+      "ui/studio/select.ogg",
+      "door_04.ogg"
+    ]
+  },
+  {
+    "name": "close",
+    "start_s": 5.9822,
+    "peak_ms": 49.375,
+    "duration_ms": 326.875,
+    "files": [
+      "ui/studio/close.ogg"
+    ]
+  },
+  {
+    "name": "double-click",
+    "start_s": 6.5791,
+    "peak_ms": 85.062,
+    "duration_ms": 257.021,
+    "files": [
+      "ui/studio/double-click.ogg"
+    ]
+  },
+  {
+    "name": "drag-start",
+    "start_s": 7.1061,
+    "peak_ms": 12.5,
+    "duration_ms": 271.938,
+    "files": [
+      "ui/studio/drag-start.ogg"
+    ]
+  },
+  {
+    "name": "drop",
+    "start_s": 7.6481,
+    "peak_ms": 40.896,
+    "duration_ms": 301.958,
+    "files": [
+      "ui/studio/drop.ogg"
+    ]
+  },
+  {
+    "name": "expand",
+    "start_s": 8.22,
+    "peak_ms": 88.375,
+    "duration_ms": 367.396,
+    "files": [
+      "ui/studio/expand.ogg"
+    ]
+  },
+  {
+    "name": "lock",
+    "start_s": 8.8574,
+    "peak_ms": 5.771,
+    "duration_ms": 321.312,
+    "files": [
+      "ui/studio/lock.ogg"
+    ]
+  },
+  {
+    "name": "open",
+    "start_s": 9.4487,
+    "peak_ms": 8.771,
+    "duration_ms": 333.771,
+    "files": [
+      "ui/studio/open.ogg"
+    ]
+  },
+  {
+    "name": "press",
+    "start_s": 10.0525,
+    "peak_ms": 10.896,
+    "duration_ms": 214.396,
+    "files": [
+      "ui/studio/press.ogg",
+      "switch_01.ogg"
+    ]
+  },
+  {
+    "name": "progress-step",
+    "start_s": 10.5369,
+    "peak_ms": 4.354,
+    "duration_ms": 252.625,
+    "files": [
+      "ui/studio/progress-step.ogg"
+    ]
+  },
+  {
+    "name": "release",
+    "start_s": 11.0595,
+    "peak_ms": 13.5,
+    "duration_ms": 211.625,
+    "files": [
+      "ui/studio/release.ogg"
+    ]
+  },
+  {
+    "name": "select",
+    "start_s": 11.5411,
+    "peak_ms": 74.562,
+    "duration_ms": 293.625,
+    "files": [
+      "ui/studio/select.ogg"
+    ]
+  },
+  {
+    "name": "snap",
+    "start_s": 12.1048,
+    "peak_ms": 4.146,
+    "duration_ms": 195.208,
+    "files": [
+      "ui/studio/snap.ogg"
+    ]
+  },
+  {
+    "name": "swipe",
+    "start_s": 12.57,
+    "peak_ms": 22.625,
+    "duration_ms": 334.083,
+    "files": [
+      "ui/studio/swipe.ogg"
+    ]
+  },
+  {
+    "name": "toggle-on",
+    "start_s": 13.1741,
+    "peak_ms": 54.312,
+    "duration_ms": 307.521,
+    "files": [
+      "ui/studio/toggle-on.ogg"
+    ]
+  },
+  {
+    "name": "typing",
+    "start_s": 13.7516,
+    "peak_ms": 4.083,
+    "duration_ms": 91.312,
+    "files": [
+      "ui/studio/typing.ogg"
+    ]
+  },
+  {
+    "name": "unlock",
+    "start_s": 14.1129,
+    "peak_ms": 164.271,
+    "duration_ms": 403.458,
+    "files": [
+      "ui/studio/unlock.ogg"
+    ]
+  },
+  {
+    "name": "air_02",
+    "start_s": 14.7864,
+    "peak_ms": 48.042,
+    "duration_ms": 1105.375,
+    "files": [
+      "air_02.ogg"
+    ]
+  },
+  {
+    "name": "air_03",
+    "start_s": 16.1617,
+    "peak_ms": 46.375,
+    "duration_ms": 284.625,
+    "files": [
+      "air_03.ogg"
+    ]
+  },
+  {
+    "name": "door_01",
+    "start_s": 16.7164,
+    "peak_ms": 18.562,
+    "duration_ms": 414.917,
+    "files": [
+      "door_01.ogg"
+    ]
+  },
+  {
+    "name": "door_04",
+    "start_s": 17.4013,
+    "peak_ms": 13.583,
+    "duration_ms": 201.396,
+    "files": [
+      "door_04.ogg"
+    ]
+  },
+  {
+    "name": "glass_04",
+    "start_s": 17.8727,
+    "peak_ms": 25.104,
+    "duration_ms": 235.5,
+    "files": [
+      "glass_04.ogg"
+    ]
+  },
+  {
+    "name": "hit_01",
+    "start_s": 18.3782,
+    "peak_ms": 41.042,
+    "duration_ms": 480.833,
+    "files": [
+      "hit_01.ogg"
+    ]
+  },
+  {
+    "name": "metal_hit_01",
+    "start_s": 19.129,
+    "peak_ms": 27.0,
+    "duration_ms": 811.354,
+    "files": [
+      "metal_hit_01.ogg"
+    ]
+  },
+  {
+    "name": "switch_01",
+    "start_s": 20.2104,
+    "peak_ms": 10.833,
+    "duration_ms": 227.25,
+    "files": [
+      "switch_01.ogg"
+    ]
+  },
+  {
+    "name": "switch_02",
+    "start_s": 20.7076,
+    "peak_ms": 18.042,
+    "duration_ms": 233.271,
+    "files": [
+      "switch_02.ogg"
+    ]
+  },
+  {
+    "name": "wood_hit_02",
+    "start_s": 21.2109,
+    "peak_ms": 47.062,
+    "duration_ms": 357.312,
+    "files": [
+      "wood_hit_02.ogg"
+    ]
+  }
+]

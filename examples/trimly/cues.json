@@ -1,191 +1,290 @@
 {
+  "sound_pack": "studio",
   "buses_db": {
-    "sweep": -11,
-    "hit": -7.5,
+    "sweep": -12,
+    "hit": -8,
     "tap": -12,
+    "riser": -19,
     "music": -19,
     "voice": -16
   },
   "events": [
     {
-      "name": "switch_01",
+      "name": "press",
+      "shot": 1,
       "source": "bundled CC0",
+      "files": [
+        "ui/studio/press.ogg",
+        "switch_01.ogg"
+      ],
       "bus": "tap",
       "frame": 15,
-      "start_sample": 11334,
-      "peak_sample": 666,
-      "peak_ms": 13.875,
-      "end_sample": 25319,
-      "pan": 0.19440000000000002,
+      "start_sample": 11477,
+      "peak_sample": 523,
+      "peak_ms": 10.8958,
+      "end_sample": 21768,
+      "pan": 0.27,
       "peak_dbfs": -12.0
     },
     {
       "name": "whip",
+      "shot": 2,
       "source": "bundled CC0",
+      "files": [
+        "air_02.ogg"
+      ],
       "bus": "sweep",
       "frame": 90,
-      "start_sample": 64536,
-      "peak_sample": 7464,
-      "peak_ms": 155.5,
-      "end_sample": 77036,
-      "pan": -0.54,
-      "peak_dbfs": -11.0
+      "start_sample": 66275,
+      "peak_sample": 5725,
+      "peak_ms": 119.2708,
+      "end_sample": 78131,
+      "pan": 0.58,
+      "peak_dbfs": -12.0
     },
     {
       "name": "damped impact",
+      "shot": 2,
       "source": "bundled CC0",
+      "files": [
+        "wood_hit_02.ogg",
+        "ui/studio/drop.ogg",
+        "hit_01.ogg"
+      ],
       "bus": "hit",
       "frame": 90,
-      "start_sample": 70368,
-      "peak_sample": 1632,
-      "peak_ms": 34.0,
-      "end_sample": 88614,
-      "pan": 0.0,
-      "peak_dbfs": -7.5
+      "start_sample": 69590,
+      "peak_sample": 2410,
+      "peak_ms": 50.2083,
+      "end_sample": 90333,
+      "pan": 0,
+      "peak_dbfs": -8.0
     },
     {
-      "name": "door_04",
+      "name": "ratchet",
+      "shot": 2,
       "source": "bundled CC0",
+      "files": [
+        "door_04.ogg",
+        "ui/studio/snap.ogg",
+        "switch_02.ogg"
+      ],
       "bus": "tap",
       "frame": 105,
-      "start_sample": 83228,
-      "peak_sample": 772,
-      "peak_ms": 16.0833,
-      "end_sample": 94668,
-      "pan": -0.19440000000000002,
+      "start_sample": 81047,
+      "peak_sample": 2953,
+      "peak_ms": 61.5208,
+      "end_sample": 94034,
+      "pan": 0,
       "peak_dbfs": -12.0
     },
     {
       "name": "doors",
+      "shot": 3,
       "source": "bundled CC0",
+      "files": [
+        "air_02.ogg",
+        "ui/studio/lock.ogg",
+        "door_04.ogg"
+      ],
       "bus": "sweep",
       "frame": 210,
-      "start_sample": 156416,
-      "peak_sample": 11584,
-      "peak_ms": 241.3333,
-      "end_sample": 175816,
-      "pan": 0.54,
-      "peak_dbfs": -11.0
-    },
-    {
-      "name": "damped impact",
-      "source": "bundled CC0",
-      "bus": "hit",
-      "frame": 210,
-      "start_sample": 164899,
-      "peak_sample": 3101,
-      "peak_ms": 64.6042,
-      "end_sample": 186086,
-      "pan": 0.0,
-      "peak_dbfs": -7.5
-    },
-    {
-      "name": "glass_04",
-      "source": "bundled CC0",
-      "bus": "tap",
-      "frame": 225,
-      "start_sample": 178619,
-      "peak_sample": 1381,
-      "peak_ms": 28.7708,
-      "end_sample": 191041,
-      "pan": 0.19440000000000002,
+      "start_sample": 158761,
+      "peak_sample": 9239,
+      "peak_ms": 192.4792,
+      "end_sample": 182416,
+      "pan": 0,
       "peak_dbfs": -12.0
     },
     {
-      "name": "switch_02",
+      "name": "damped impact",
+      "shot": 3,
       "source": "bundled CC0",
+      "files": [
+        "door_01.ogg",
+        "ui/studio/drop.ogg",
+        "hit_01.ogg"
+      ],
+      "bus": "hit",
+      "frame": 210,
+      "start_sample": 164896,
+      "peak_sample": 3104,
+      "peak_ms": 64.6667,
+      "end_sample": 186332,
+      "pan": 0,
+      "peak_dbfs": -8.0
+    },
+    {
+      "name": "confirm",
+      "shot": 3,
+      "source": "bundled CC0",
+      "files": [
+        "ui/studio/select.ogg",
+        "door_04.ogg"
+      ],
+      "bus": "tap",
+      "frame": 225,
+      "start_sample": 176487,
+      "peak_sample": 3513,
+      "peak_ms": 73.1875,
+      "end_sample": 190039,
+      "pan": 0.14,
+      "peak_dbfs": -12.0
+    },
+    {
+      "name": "detent",
+      "shot": 4,
+      "source": "bundled CC0",
+      "files": [
+        "ui/studio/lock.ogg",
+        "switch_02.ogg"
+      ],
       "bus": "tap",
       "frame": 375,
-      "start_sample": 298890,
-      "peak_sample": 1110,
-      "peak_ms": 23.125,
-      "end_sample": 313245,
-      "pan": -0.19440000000000002,
+      "start_sample": 299170,
+      "peak_sample": 830,
+      "peak_ms": 17.2917,
+      "end_sample": 315377,
+      "pan": 0,
       "peak_dbfs": -12.0
     },
     {
       "name": "feed",
+      "shot": 5,
       "source": "bundled CC0",
+      "files": [
+        "air_02.ogg",
+        "air_03.ogg"
+      ],
       "bus": "sweep",
       "frame": 450,
-      "start_sample": 353675,
-      "peak_sample": 6325,
-      "peak_ms": 131.7708,
-      "end_sample": 369375,
-      "pan": 0.54,
-      "peak_dbfs": -11.0
-    },
-    {
-      "name": "air_03",
-      "source": "bundled CC0",
-      "bus": "tap",
-      "frame": 465,
-      "start_sample": 369365,
-      "peak_sample": 2635,
-      "peak_ms": 54.8958,
-      "end_sample": 385533,
-      "pan": 0.19440000000000002,
+      "start_sample": 355318,
+      "peak_sample": 4682,
+      "peak_ms": 97.5417,
+      "end_sample": 377185,
+      "pan": 0,
       "peak_dbfs": -12.0
     },
     {
-      "name": "whip",
+      "name": "paper",
+      "shot": 5,
       "source": "bundled CC0",
+      "files": [
+        "air_03.ogg",
+        "switch_01.ogg"
+      ],
+      "bus": "tap",
+      "frame": 465,
+      "start_sample": 367714,
+      "peak_sample": 4286,
+      "peak_ms": 89.2917,
+      "end_sample": 384581,
+      "pan": 0.18,
+      "peak_dbfs": -12.0
+    },
+    {
+      "name": "riser",
+      "shot": 6,
+      "source": "bundled CC0",
+      "files": [
+        "air_02.ogg"
+      ],
+      "bus": "riser",
+      "frame": 599,
+      "start_sample": 447904,
+      "peak_sample": 31296,
+      "peak_ms": 652.0,
+      "end_sample": 481744,
+      "pan": 0,
+      "peak_dbfs": -19.0
+    },
+    {
+      "name": "whip",
+      "shot": 6,
+      "source": "bundled CC0",
+      "files": [
+        "air_02.ogg"
+      ],
       "bus": "sweep",
       "frame": 600,
-      "start_sample": 472536,
-      "peak_sample": 7464,
-      "peak_ms": 155.5,
-      "end_sample": 485036,
-      "pan": -0.54,
-      "peak_dbfs": -11.0
+      "start_sample": 474181,
+      "peak_sample": 5819,
+      "peak_ms": 121.2292,
+      "end_sample": 486037,
+      "pan": 0.58,
+      "peak_dbfs": -12.0
     },
     {
       "name": "damped impact",
+      "shot": 6,
       "source": "bundled CC0",
+      "files": [
+        "wood_hit_02.ogg",
+        "ui/studio/drop.ogg",
+        "hit_01.ogg"
+      ],
       "bus": "hit",
       "frame": 600,
-      "start_sample": 478368,
-      "peak_sample": 1632,
-      "peak_ms": 34.0,
-      "end_sample": 496614,
-      "pan": 0.0,
-      "peak_dbfs": -7.5
+      "start_sample": 477590,
+      "peak_sample": 2410,
+      "peak_ms": 50.2083,
+      "end_sample": 498333,
+      "pan": 0,
+      "peak_dbfs": -8.0
     },
     {
       "name": "damped impact",
+      "shot": 7,
       "source": "bundled CC0",
+      "files": [
+        "door_01.ogg",
+        "ui/studio/drop.ogg",
+        "hit_01.ogg"
+      ],
       "bus": "hit",
       "frame": 690,
-      "start_sample": 548899,
-      "peak_sample": 3101,
-      "peak_ms": 64.6042,
-      "end_sample": 570086,
-      "pan": 0.0,
-      "peak_dbfs": -7.5
+      "start_sample": 548896,
+      "peak_sample": 3104,
+      "peak_ms": 64.6667,
+      "end_sample": 570332,
+      "pan": 0,
+      "peak_dbfs": -8.0
     },
     {
-      "name": "door_04",
+      "name": "ratchet",
+      "shot": 7,
       "source": "bundled CC0",
+      "files": [
+        "door_04.ogg",
+        "ui/studio/snap.ogg",
+        "switch_02.ogg"
+      ],
       "bus": "tap",
       "frame": 705,
-      "start_sample": 563164,
-      "peak_sample": 836,
-      "peak_ms": 17.4167,
-      "end_sample": 575558,
-      "pan": 0.19440000000000002,
+      "start_sample": 561094,
+      "peak_sample": 2906,
+      "peak_ms": 60.5417,
+      "end_sample": 574034,
+      "pan": 0,
       "peak_dbfs": -12.0
     },
     {
       "name": "doors",
+      "shot": 8,
       "source": "bundled CC0",
+      "files": [
+        "air_02.ogg",
+        "ui/studio/lock.ogg",
+        "door_04.ogg"
+      ],
       "bus": "sweep",
       "frame": 840,
-      "start_sample": 660416,
-      "peak_sample": 11584,
-      "peak_ms": 241.3333,
-      "end_sample": 679816,
-      "pan": -0.54,
-      "peak_dbfs": -11.0
+      "start_sample": 663808,
+      "peak_sample": 8192,
+      "peak_ms": 170.6667,
+      "end_sample": 687368,
+      "pan": 0,
+      "peak_dbfs": -16.0
     }
   ],
   "lock_sample": 697600,
