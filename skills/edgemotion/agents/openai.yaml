@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edgemotion"
+  short_description: "Direct and render tactile 3D product films"
+  default_prompt: "Use $edgemotion to turn this product into a researched, beat-synced 1080p60 launch film."

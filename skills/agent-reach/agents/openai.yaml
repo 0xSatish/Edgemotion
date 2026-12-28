@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Reach for Edgemotion"
+  short_description: "Research public references and sound trends"
+  default_prompt: "Use $agent-reach to find and verify product sources, motion references and relevant sound metadata."

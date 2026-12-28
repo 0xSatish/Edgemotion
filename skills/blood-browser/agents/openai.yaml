@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blood Browser for Edgemotion"
+  short_description: "Inspect public pages and collect color evidence"
+  default_prompt: "Use $blood-browser to capture the supplied public reference page and its brand palette."

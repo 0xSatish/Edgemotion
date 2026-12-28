@@ -1,0 +1,8 @@
+{
+  "sources":[{"ref":"brief.txt","observation":"Fictional product, five example renewals. Each key shows a monthly price in dollars. Two selected subscriptions can be paused."}],
+  "palette_source":"brief.txt",
+  "verified":true,
+  "story":"A high monthly bill becomes a concrete choice. Pause two sample renewals and compare the annual total.",
+  "evidence":["Five plans","Monthly cost 96","12 and 26 are unused, 58 remaining","Two paused","96 minus 38 equals 58","12 plus 26 equals 38","38 times 12 equals 456","Brand and action from brief"],
+  "sound":"Foley demonstration. No music. Dry switches and damped wood from the bundled rubberduck CC0 pack."
+}
