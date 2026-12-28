@@ -1,0 +1,29 @@
+{
+  "name": "edgemotion",
+  "version": "0.1.0",
+  "description": "Direct research-led product films with Blender, beat-synced motion and tactile foley.",
+  "author": {
+    "name": "0xSatish"
+  },
+  "repository": "https://github.com/0xSatish/Edgemotion",
+  "keywords": [
+    "motion-design",
+    "blender",
+    "video",
+    "product-launch",
+    "sound-design"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Edgemotion",
+        "shortDescription": "Direct research-led product films with Blender, beat-synced motion and tactile foley.",
+        "developerName": "0xSatish",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Make a launch film from this product page."
+        ]
+      }
+    }
+  }
+}
